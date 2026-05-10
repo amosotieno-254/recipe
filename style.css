@@ -1,0 +1,258 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --white: hsl(0, 0%, 100%);
+  --stone-100: hsl(30, 54%, 90%);
+  --stone-150: hsl(30, 18%, 87%);
+  --stone-600: hsl(30, 10%, 34%);
+  --stone-900: hsl(24, 5%, 18%);
+  --brown-800: hsl(14, 45%, 36%);
+  --rose-800: hsl(332, 51%, 32%);
+  --rose-50: hsl(330, 100%, 98%);
+}
+
+body {
+  background-color: var(--stone-100);
+  font-family: "Outfit", sans-serif;
+  font-size: 16px;
+  color: var(--stone-600);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 128px 16px;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--white);
+  border-radius: 24px;
+  max-width: 736px;
+  width: 100%;
+  padding: 40px;
+}
+
+/* ── Hero image ── */
+.card-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  margin-bottom: 40px;
+}
+
+/* emoji fallback */
+.card-image-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e8d5b7 0%, #d4b896 50%, #c9a87c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  margin-bottom: 40px;
+}
+
+/* ── Heading 1 ── */
+h1 {
+  font-family: "Young Serif", serif;
+  font-weight: 400;
+  font-size: 2.25rem; /* ~36px */
+  color: var(--stone-900);
+  line-height: 1;
+  margin-bottom: 24px;
+}
+
+/* ── Intro paragraph ── */
+.intro {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--stone-600);
+  margin-bottom: 32px;
+}
+
+/* ── Prep-time box ── */
+.prep-box {
+  background: var(--rose-50);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 32px;
+}
+
+.prep-box h2 {
+  font-family: "Outfit", sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--rose-800);
+  margin-bottom: 16px;
+}
+
+.prep-box ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prep-box ul li {
+  font-size: 1rem;
+  color: var(--stone-600);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-left: 8px;
+}
+
+.prep-box ul li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--rose-800);
+  flex-shrink: 0;
+}
+
+.prep-box ul li strong {
+  font-weight: 700;
+  color: var(--stone-900);
+}
+
+/* ── Divider ── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--stone-150);
+  margin: 32px 0;
+}
+
+/* ── Section headings (h2 outside prep) ── */
+h2.section-title {
+  font-family: "Young Serif", serif;
+  font-weight: 400;
+  font-size: 1.75rem; /* ~28px */
+  color: var(--brown-800);
+  margin-bottom: 24px;
+}
+
+/* ── Ingredients ── */
+.ingredients-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ingredients-list li {
+  font-size: 1rem;
+  color: var(--stone-600);
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-left: 8px;
+  line-height: 1.5;
+}
+
+.ingredients-list li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--brown-800);
+  flex-shrink: 0;
+  margin-top: 9px;
+}
+
+/* ── Instructions ── */
+.instructions-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  counter-reset: step;
+}
+
+.instructions-list li {
+  counter-increment: step;
+  font-size: 1rem;
+  color: var(--stone-600);
+  line-height: 1.6;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 16px;
+  align-items: flex-start;
+  padding-left: 8px;
+}
+
+.instructions-list li::before {
+  content: counter(step) ".";
+  font-weight: 700;
+  color: var(--brown-800);
+  line-height: 1.6;
+}
+
+.instructions-list li strong {
+  font-weight: 700;
+  color: var(--stone-900);
+}
+
+/* ── Nutrition ── */
+.nutrition-note {
+  font-size: 1rem;
+  color: var(--stone-600);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.nutrition-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nutrition-table tr {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 12px 32px;
+  border-bottom: 1px solid var(--stone-150);
+}
+
+.nutrition-table tr:last-child {
+  border-bottom: none;
+}
+
+.nutrition-table td {
+  font-size: 1rem;
+}
+
+.nutrition-table td:first-child {
+  color: var(--stone-600);
+}
+
+.nutrition-table td:last-child {
+  font-weight: 700;
+  color: var(--brown-800);
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  body {
+    padding: 0;
+    align-items: flex-start;
+  }
+  .card {
+    border-radius: 0;
+    padding: 32px 24px 48px;
+  }
+  h1 {
+    font-size: 1.75rem;
+  }
+  h2.section-title {
+    font-size: 1.5rem;
+  }
+}
