@@ -6,22 +6,11 @@
   padding: 0;
 }
 
-:root {
-  --white: hsl(0, 0%, 100%);
-  --stone-100: hsl(30, 54%, 90%);
-  --stone-150: hsl(30, 18%, 87%);
-  --stone-600: hsl(30, 10%, 34%);
-  --stone-900: hsl(24, 5%, 18%);
-  --brown-800: hsl(14, 45%, 36%);
-  --rose-800: hsl(332, 51%, 32%);
-  --rose-50: hsl(330, 100%, 98%);
-}
-
 body {
-  background-color: var(--stone-100);
+  background-color: #f5f5f4;
   font-family: "Outfit", sans-serif;
   font-size: 16px;
-  color: var(--stone-600);
+  color: grey;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -31,7 +20,7 @@ body {
 
 /* ── Card ── */
 .card {
-  background: var(--white);
+  background: hsl(0, 0%, 100%);
   border-radius: 24px;
   max-width: 736px;
   width: 100%;
@@ -64,10 +53,8 @@ body {
 /* ── Heading 1 ── */
 h1 {
   font-family: "Young Serif", serif;
-  font-weight: 400;
-  font-size: 2.25rem; /* ~36px */
-  color: var(--stone-900);
-  line-height: 1;
+  font-weight: 500;
+  font-size: 2.25rem;
   margin-bottom: 24px;
 }
 
@@ -75,13 +62,13 @@ h1 {
 .intro {
   font-size: 1rem;
   line-height: 1.6;
-  color: var(--stone-600);
+  color: hsl(30, 10%, 34%);
   margin-bottom: 32px;
 }
 
 /* ── Prep-time box ── */
 .prep-box {
-  background: var(--rose-50);
+  background: hsl(330, 100%, 98%);
   border-radius: 12px;
   padding: 28px;
   margin-bottom: 32px;
@@ -91,7 +78,7 @@ h1 {
   font-family: "Outfit", sans-serif;
   font-weight: 600;
   font-size: 1rem;
-  color: var(--rose-800);
+  color: hsl(332, 51%, 32%);
   margin-bottom: 16px;
 }
 
@@ -104,7 +91,7 @@ h1 {
 
 .prep-box ul li {
   font-size: 1rem;
-  color: var(--stone-600);
+  color: hsl(30, 10%, 34%);
   display: flex;
   align-items: center;
   gap: 16px;
@@ -116,19 +103,19 @@ h1 {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--rose-800);
+  background: hsl(332, 51%, 32%);
   flex-shrink: 0;
 }
 
 .prep-box ul li strong {
   font-weight: 700;
-  color: var(--stone-900);
+  color: hsl(24, 5%, 18%);
 }
 
 /* ── Divider ── */
 .divider {
   border: none;
-  border-top: 1px solid var(--stone-150);
+  border-top: 1px solid hsl(30, 18%, 87%);
   margin: 32px 0;
 }
 
@@ -136,8 +123,8 @@ h1 {
 h2.section-title {
   font-family: "Young Serif", serif;
   font-weight: 400;
-  font-size: 1.75rem; /* ~28px */
-  color: var(--brown-800);
+  font-size: 1.75rem;
+  color: hsl(14, 45%, 36%);
   margin-bottom: 24px;
 }
 
@@ -151,7 +138,7 @@ h2.section-title {
 
 .ingredients-list li {
   font-size: 1rem;
-  color: var(--stone-600);
+  color: hsl(30, 10%, 34%);
   display: flex;
   align-items: flex-start;
   gap: 16px;
@@ -164,7 +151,7 @@ h2.section-title {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--brown-800);
+  background: hsl(14, 45%, 36%);
   flex-shrink: 0;
   margin-top: 9px;
 }
@@ -181,7 +168,7 @@ h2.section-title {
 .instructions-list li {
   counter-increment: step;
   font-size: 1rem;
-  color: var(--stone-600);
+  color: hsl(30, 10%, 34%);
   line-height: 1.6;
   display: grid;
   grid-template-columns: 28px 1fr;
@@ -193,19 +180,19 @@ h2.section-title {
 .instructions-list li::before {
   content: counter(step) ".";
   font-weight: 700;
-  color: var(--brown-800);
+  color: hsl(14, 45%, 36%);
   line-height: 1.6;
 }
 
 .instructions-list li strong {
   font-weight: 700;
-  color: var(--stone-900);
+  color: hsl(24, 5%, 18%);
 }
 
 /* ── Nutrition ── */
 .nutrition-note {
   font-size: 1rem;
-  color: var(--stone-600);
+  color: hsl(30, 10%, 34%);
   line-height: 1.6;
   margin-bottom: 24px;
 }
@@ -219,7 +206,7 @@ h2.section-title {
   display: grid;
   grid-template-columns: 1fr 1fr;
   padding: 12px 32px;
-  border-bottom: 1px solid var(--stone-150);
+  border-bottom: 1px solid hsl(30, 18%, 87%);
 }
 
 .nutrition-table tr:last-child {
@@ -231,12 +218,12 @@ h2.section-title {
 }
 
 .nutrition-table td:first-child {
-  color: var(--stone-600);
+  color: hsl(30, 10%, 34%);
 }
 
 .nutrition-table td:last-child {
   font-weight: 700;
-  color: var(--brown-800);
+  color: hsl(14, 45%, 36%);
 }
 
 /* ── Responsive ── */
@@ -245,13 +232,16 @@ h2.section-title {
     padding: 0;
     align-items: flex-start;
   }
+
   .card {
     border-radius: 0;
     padding: 32px 24px 48px;
   }
+
   h1 {
     font-size: 1.75rem;
   }
+
   h2.section-title {
     font-size: 1.5rem;
   }
